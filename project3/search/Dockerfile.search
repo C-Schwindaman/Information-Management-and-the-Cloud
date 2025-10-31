@@ -1,0 +1,13 @@
+FROM python:latest
+
+COPY search/search.py /app/
+COPY key.txt /app/
+
+WORKDIR /app
+
+RUN pip3 install flask
+RUN pip3 install requests
+
+ENV FLASK_APP=search.py
+
+CMD ["flask", "run", "--host=0.0.0.0"]

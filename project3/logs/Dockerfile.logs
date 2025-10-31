@@ -1,0 +1,14 @@
+FROM python:latest
+
+COPY logs/logs.py /app/
+COPY logs/logs.sql /app/
+COPY key.txt /app/
+
+WORKDIR /app
+
+RUN pip3 install flask
+RUN pip3 install requests
+
+ENV FLASK_APP=logs.py
+
+CMD ["flask", "run", "--host=0.0.0.0"]
